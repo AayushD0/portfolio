@@ -2,61 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
-/* BRUTALIST CYBERPUNK - BLACK & GOLD */
+/* CYBERPUNK FUTURISTIC - BLACK & PURPLE NEON */
 :root {
-  --button-outline: rgba(212, 175, 55, .20);
-  --badge-outline: rgba(212, 175, 55, .10);
+  --button-outline: rgba(147, 51, 234, .20);
+  --badge-outline: rgba(147, 51, 234, .10);
   --opaque-button-border-intensity: 12;
-  --elevate-1: rgba(212, 175, 55, .08);
-  --elevate-2: rgba(212, 175, 55, .15);
-  --background: 0 0% 4%;
+  --elevate-1: rgba(147, 51, 234, .08);
+  --elevate-2: rgba(147, 51, 234, .15);
+  --background: 260 20% 4%;
   --foreground: 0 0% 98%;
-  --border: 45 80% 45%;
-  --card: 0 0% 8%;
+  --border: 270 80% 50%;
+  --card: 260 25% 8%;
   --card-foreground: 0 0% 96%;
-  --card-border: 45 70% 50%;
-  --sidebar: 0 0% 6%;
+  --card-border: 270 70% 55%;
+  --sidebar: 260 20% 6%;
   --sidebar-foreground: 0 0% 94%;
-  --sidebar-border: 45 60% 40%;
-  --sidebar-primary: 45 85% 55%;
-  --sidebar-primary-foreground: 0 0% 8%;
-  --sidebar-accent: 0 0% 12%;
-  --sidebar-accent-foreground: 45 85% 60%;
-  --sidebar-ring: 45 90% 60%;
-  --popover: 0 0% 8%;
+  --sidebar-border: 270 60% 45%;
+  --sidebar-primary: 270 85% 60%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 260 30% 12%;
+  --sidebar-accent-foreground: 270 85% 70%;
+  --sidebar-ring: 270 90% 65%;
+  --popover: 260 25% 8%;
   --popover-foreground: 0 0% 96%;
-  --popover-border: 45 70% 50%;
-  --primary: 45 85% 55%;
-  --primary-foreground: 0 0% 8%;
-  --secondary: 0 0% 14%;
+  --popover-border: 270 70% 55%;
+  --primary: 270 85% 60%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 260 20% 14%;
   --secondary-foreground: 0 0% 92%;
-  --muted: 0 0% 12%;
+  --muted: 260 20% 12%;
   --muted-foreground: 0 0% 65%;
-  --accent: 190 95% 55%;
-  --accent-foreground: 0 0% 8%;
-  --destructive: 0 75% 50%;
+  --accent: 180 100% 50%;
+  --accent-foreground: 260 20% 4%;
+  --destructive: 340 85% 55%;
   --destructive-foreground: 0 0% 98%;
-  --input: 0 0% 20%;
-  --ring: 45 90% 60%;
-  --chart-1: 45 85% 55%;
-  --chart-2: 190 95% 55%;
-  --chart-3: 280 85% 60%;
-  --chart-4: 340 85% 55%;
-  --chart-5: 160 75% 50%;
+  --input: 260 20% 18%;
+  --ring: 270 90% 65%;
+  --chart-1: 270 85% 60%;
+  --chart-2: 180 100% 50%;
+  --chart-3: 320 85% 60%;
+  --chart-4: 200 85% 55%;
+  --chart-5: 140 75% 50%;
   --font-sans: 'Space Grotesk', sans-serif;
   --font-serif: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --radius: .125rem;
-  --shadow-2xs: 0px 2px 0px 0px hsl(45 85% 55% / 0.30);
-  --shadow-xs: 0px 3px 0px 0px hsl(45 85% 55% / 0.35);
-  --shadow-sm: 0px 4px 0px 0px hsl(45 85% 55% / 0.40);
-  --shadow: 0px 6px 0px 0px hsl(45 85% 55% / 0.45);
-  --shadow-md: 0px 8px 0px 0px hsl(45 85% 55% / 0.50);
-  --shadow-lg: 0px 10px 0px 0px hsl(45 85% 55% / 0.55);
-  --shadow-xl: 0px 12px 0px 0px hsl(45 85% 55% / 0.60);
-  --shadow-2xl: 0px 16px 0px 0px hsl(45 85% 55% / 0.70);
+  --radius: .25rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(270 85% 60% / 0.30);
+  --shadow-xs: 0px 3px 0px 0px hsl(270 85% 60% / 0.35);
+  --shadow-sm: 0px 4px 0px 0px hsl(270 85% 60% / 0.40);
+  --shadow: 0px 6px 0px 0px hsl(270 85% 60% / 0.45);
+  --shadow-md: 0px 8px 0px 0px hsl(270 85% 60% / 0.50);
+  --shadow-lg: 0px 10px 0px 0px hsl(270 85% 60% / 0.55);
+  --shadow-xl: 0px 12px 0px 0px hsl(270 85% 60% / 0.60);
+  --shadow-2xl: 0px 16px 0px 0px hsl(270 85% 60% / 0.70);
   --tracking-normal: 0.02em;
   --spacing: 0.25rem;
+
+  /* Neon glow effects */
+  --neon-purple: 0 0 20px hsl(270 85% 60% / 0.5), 0 0 40px hsl(270 85% 60% / 0.3);
+  --neon-cyan: 0 0 20px hsl(180 100% 50% / 0.5), 0 0 40px hsl(180 100% 50% / 0.3);
+  --neon-magenta: 0 0 20px hsl(320 85% 60% / 0.5), 0 0 40px hsl(320 85% 60% / 0.3);
 
 /* Fallback for older browsers */
   --sidebar-primary-border: hsl(var(--sidebar-primary));
@@ -88,53 +93,57 @@
 }
 
 .dark {
-  --button-outline: rgba(212, 175, 55, .20);
-  --badge-outline: rgba(212, 175, 55, .10);
+  --button-outline: rgba(147, 51, 234, .20);
+  --badge-outline: rgba(147, 51, 234, .10);
   --opaque-button-border-intensity: 12;
-  --elevate-1: rgba(212, 175, 55, .08);
-  --elevate-2: rgba(212, 175, 55, .15);
-  --background: 0 0% 4%;
+  --elevate-1: rgba(147, 51, 234, .08);
+  --elevate-2: rgba(147, 51, 234, .15);
+  --background: 260 20% 4%;
   --foreground: 0 0% 98%;
-  --border: 45 80% 45%;
-  --card: 0 0% 8%;
+  --border: 270 80% 50%;
+  --card: 260 25% 8%;
   --card-foreground: 0 0% 96%;
-  --card-border: 45 70% 50%;
-  --sidebar: 0 0% 6%;
+  --card-border: 270 70% 55%;
+  --sidebar: 260 20% 6%;
   --sidebar-foreground: 0 0% 94%;
-  --sidebar-border: 45 60% 40%;
-  --sidebar-primary: 45 85% 55%;
-  --sidebar-primary-foreground: 0 0% 8%;
-  --sidebar-accent: 0 0% 12%;
-  --sidebar-accent-foreground: 45 85% 60%;
-  --sidebar-ring: 45 90% 60%;
-  --popover: 0 0% 8%;
+  --sidebar-border: 270 60% 45%;
+  --sidebar-primary: 270 85% 60%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 260 30% 12%;
+  --sidebar-accent-foreground: 270 85% 70%;
+  --sidebar-ring: 270 90% 65%;
+  --popover: 260 25% 8%;
   --popover-foreground: 0 0% 96%;
-  --popover-border: 45 70% 50%;
-  --primary: 45 85% 55%;
-  --primary-foreground: 0 0% 8%;
-  --secondary: 0 0% 14%;
+  --popover-border: 270 70% 55%;
+  --primary: 270 85% 60%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 260 20% 14%;
   --secondary-foreground: 0 0% 92%;
-  --muted: 0 0% 12%;
+  --muted: 260 20% 12%;
   --muted-foreground: 0 0% 65%;
-  --accent: 190 95% 55%;
-  --accent-foreground: 0 0% 8%;
-  --destructive: 0 75% 50%;
+  --accent: 180 100% 50%;
+  --accent-foreground: 260 20% 4%;
+  --destructive: 340 85% 55%;
   --destructive-foreground: 0 0% 98%;
-  --input: 0 0% 20%;
-  --ring: 45 90% 60%;
-  --chart-1: 45 85% 55%;
-  --chart-2: 190 95% 55%;
-  --chart-3: 280 85% 60%;
-  --chart-4: 340 85% 55%;
-  --chart-5: 160 75% 50%;
-  --shadow-2xs: 0px 2px 0px 0px hsl(45 85% 55% / 0.30);
-  --shadow-xs: 0px 3px 0px 0px hsl(45 85% 55% / 0.35);
-  --shadow-sm: 0px 4px 0px 0px hsl(45 85% 55% / 0.40);
-  --shadow: 0px 6px 0px 0px hsl(45 85% 55% / 0.45);
-  --shadow-md: 0px 8px 0px 0px hsl(45 85% 55% / 0.50);
-  --shadow-lg: 0px 10px 0px 0px hsl(45 85% 55% / 0.55);
-  --shadow-xl: 0px 12px 0px 0px hsl(45 85% 55% / 0.60);
-  --shadow-2xl: 0px 16px 0px 0px hsl(45 85% 55% / 0.70);
+  --input: 260 20% 18%;
+  --ring: 270 90% 65%;
+  --chart-1: 270 85% 60%;
+  --chart-2: 180 100% 50%;
+  --chart-3: 320 85% 60%;
+  --chart-4: 200 85% 55%;
+  --chart-5: 140 75% 50%;
+  --shadow-2xs: 0px 2px 0px 0px hsl(270 85% 60% / 0.30);
+  --shadow-xs: 0px 3px 0px 0px hsl(270 85% 60% / 0.35);
+  --shadow-sm: 0px 4px 0px 0px hsl(270 85% 60% / 0.40);
+  --shadow: 0px 6px 0px 0px hsl(270 85% 60% / 0.45);
+  --shadow-md: 0px 8px 0px 0px hsl(270 85% 60% / 0.50);
+  --shadow-lg: 0px 10px 0px 0px hsl(270 85% 60% / 0.55);
+  --shadow-xl: 0px 12px 0px 0px hsl(270 85% 60% / 0.60);
+  --shadow-2xl: 0px 16px 0px 0px hsl(270 85% 60% / 0.70);
+
+  --neon-purple: 0 0 20px hsl(270 85% 60% / 0.5), 0 0 40px hsl(270 85% 60% / 0.3);
+  --neon-cyan: 0 0 20px hsl(180 100% 50% / 0.5), 0 0 40px hsl(180 100% 50% / 0.3);
+  --neon-magenta: 0 0 20px hsl(320 85% 60% / 0.5), 0 0 40px hsl(320 85% 60% / 0.3);
 
 /* Fallback for older browsers */
   --sidebar-primary-border: hsl(var(--sidebar-primary));
@@ -197,35 +206,97 @@
  */
 @layer utilities {
   
-  /* Brutalist hard shadows */
+  /* Neon glow utilities */
+  .neon-glow-purple {
+    box-shadow: var(--neon-purple);
+  }
+
+  .neon-glow-cyan {
+    box-shadow: var(--neon-cyan);
+  }
+
+  .neon-glow-magenta {
+    box-shadow: var(--neon-magenta);
+  }
+
+  .neon-text-purple {
+    text-shadow: 0 0 10px hsl(270 85% 60% / 0.8), 0 0 20px hsl(270 85% 60% / 0.5), 0 0 30px hsl(270 85% 60% / 0.3);
+  }
+
+  .neon-text-cyan {
+    text-shadow: 0 0 10px hsl(180 100% 50% / 0.8), 0 0 20px hsl(180 100% 50% / 0.5), 0 0 30px hsl(180 100% 50% / 0.3);
+  }
+
+  .neon-text-magenta {
+    text-shadow: 0 0 10px hsl(320 85% 60% / 0.8), 0 0 20px hsl(320 85% 60% / 0.5), 0 0 30px hsl(320 85% 60% / 0.3);
+  }
+
+  /* Cyberpunk grid background */
+  .cyber-grid {
+    background-image: 
+      linear-gradient(rgba(147, 51, 234, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(147, 51, 234, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  /* Scan line effect */
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.1) 0px,
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  }
+
+  /* Brutalist hard shadows with purple */
   .brutalist-shadow {
-    box-shadow: 8px 8px 0 hsl(var(--primary));
+    box-shadow: 6px 6px 0 hsl(var(--primary));
   }
 
   .brutalist-shadow-lg {
-    box-shadow: 12px 12px 0 hsl(var(--primary));
+    box-shadow: 10px 10px 0 hsl(var(--primary));
+  }
+
+  .brutalist-shadow-cyan {
+    box-shadow: 6px 6px 0 hsl(var(--accent));
   }
 
   /* Glitch text effect */
   @keyframes glitch-anim {
     0% {
       clip-path: inset(40% 0 61% 0);
+      transform: translate(-2px, 2px);
     }
     20% {
       clip-path: inset(92% 0 1% 0);
+      transform: translate(2px, -2px);
     }
     40% {
       clip-path: inset(43% 0 1% 0);
+      transform: translate(-2px, 2px);
     }
     60% {
       clip-path: inset(25% 0 58% 0);
+      transform: translate(2px, -2px);
     }
     80% {
       clip-path: inset(54% 0 7% 0);
+      transform: translate(-2px, 2px);
     }
     100% {
       clip-path: inset(58% 0 43% 0);
+      transform: translate(2px, -2px);
     }
+  }
+
+  .glitch-text {
+    position: relative;
   }
 
   .glitch-text::before,
@@ -239,17 +310,53 @@
   }
 
   .glitch-text::before {
-    left: 2px;
-    text-shadow: -2px 0 hsl(var(--accent));
+    left: 3px;
+    text-shadow: -3px 0 hsl(var(--accent));
     clip-path: rect(44px, 450px, 56px, 0);
-    animation: glitch-anim 5s infinite linear alternate-reverse;
+    animation: glitch-anim 4s infinite linear alternate-reverse;
   }
 
   .glitch-text::after {
-    left: -2px;
-    text-shadow: -2px 0 hsl(var(--destructive));
+    left: -3px;
+    text-shadow: -3px 0 hsl(var(--destructive));
     clip-path: rect(44px, 450px, 56px, 0);
-    animation: glitch-anim 3s infinite linear alternate-reverse;
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+  }
+
+  /* Typing cursor animation */
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  .typing-cursor::after {
+    content: "_";
+    animation: blink 1s infinite;
+    color: hsl(var(--accent));
+  }
+
+  /* Pulse animation */
+  @keyframes pulse-neon {
+    0%, 100% {
+      box-shadow: 0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary));
+    }
+    50% {
+      box-shadow: 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary)), 0 0 40px hsl(var(--primary));
+    }
+  }
+
+  .pulse-neon {
+    animation: pulse-neon 2s ease-in-out infinite;
+  }
+
+  /* Float animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
   }
 
   /* Smooth scrolling */
@@ -271,21 +378,20 @@
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 12px;
+    width: 10px;
   }
 
   ::-webkit-scrollbar-track {
     background: hsl(var(--background));
-    border-left: 2px solid hsl(var(--border));
   }
 
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--primary));
-    border: 2px solid hsl(var(--background));
+    background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--accent)));
+    border-radius: 5px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--accent));
+    background: linear-gradient(180deg, hsl(var(--accent)), hsl(var(--primary)));
   }
 
   /* Hide ugly search cancel button in Chrome until we can style it properly */
@@ -298,6 +404,19 @@
     content: attr(data-placeholder);
     color: hsl(var(--muted-foreground));
     pointer-events: none;
+  }
+
+  /* Terminal text styling */
+  .terminal-text {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* Gradient border effect */
+  .gradient-border {
+    border: 2px solid transparent;
+    background: linear-gradient(hsl(var(--background)), hsl(var(--background))) padding-box,
+                linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent))) border-box;
   }
 
   /* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of

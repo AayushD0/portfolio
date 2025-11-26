@@ -1,22 +1,39 @@
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactFormSchema, type ContactFormData, portfolioData } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Card } from "@/components/ui/card";
 import {
   Form,
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Linkedin, Phone } from "lucide-react";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
 
 export function ContactSection() {
   const { toast } = useToast();
+  const [terminalText, setTerminalText] = useState("");
+  const fullText = "$ CONTACT_SYSTEM initialized...\n$ Waiting for input...\n_";
+
+  useEffect(() => {
+    let index = 0;
+    const interval = setInterval(() => {
+      if (index <= fullText.length) {
+        setTerminalText(fullText.slice(0, index));
+        index++;
+      } else {
+        clearInterval(interval);
+      }
+    }, 30);
+    return () => clearInterval(interval);
+  }, []);
+
   const form = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -43,15 +60,15 @@ export function ContactSection() {
       }
 
       toast({
-        title: "MESSAGE RECEIVED",
-        description: "Thanks for reaching out! I'll respond soon.",
+        title: "MESSAGE TRANSMITTED",
+        description: "Your message has been received. Expect a response soon.",
       });
       form.reset();
     } catch (error) {
       toast({
         variant: "destructive",
-        title: "ERROR",
-        description: error instanceof Error ? error.message : "Failed to send message. Please try again.",
+        title: "TRANSMISSION FAILED",
+        description: error instanceof Error ? error.message : "Connection error. Please retry.",
       });
     }
   };
@@ -62,38 +79,88 @@ export function ContactSection() {
       className="relative py-24 sm:py-32 bg-background"
       data-testid="section-contact"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 sm:mb-16 text-center">
-          <h2
-            className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-wider uppercase text-primary mb-6"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-          >
-            LET'S BUILD SOMETHING
-            <br />
-            <span className="text-accent">DANGEROUS</span>
+      <div className="absolute inset-0 cyber-grid opacity-20" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 sm:mb-16">
+          <h2 className="text-lg sm:text-xl font-mono text-primary tracking-wider mb-4">
+            // CONTACT
           </h2>
-          <div className="w-32 h-2 bg-primary mx-auto" />
+          <p className="text-muted-foreground text-sm sm:text-base max-w-xl">
+            Execute communication protocol
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          <div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <Card className="border border-primary/30 bg-card/50 backdrop-blur-sm p-6 sm:p-8 rounded-sm">
+            <div className="mb-6">
+              <span className="text-xs font-mono text-primary/60 uppercase tracking-wider">
+                TERMINAL OUTPUT
+              </span>
+            </div>
+            <div className="font-mono text-sm text-accent mb-8 min-h-[80px] whitespace-pre-line">
+              {terminalText}
+              <span className="animate-pulse">|</span>
+            </div>
+
+            <div className="space-y-4">
+              <a
+                href={`mailto:${portfolioData.social.email}`}
+                className="flex items-center gap-4 p-4 border border-primary/20 bg-background/50 rounded-sm hover:border-primary/50 transition-colors group"
+                data-testid="link-email"
+              >
+                <Mail className="w-5 h-5 text-primary group-hover:text-accent transition-colors" />
+                <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                  {portfolioData.social.email}
+                </span>
+              </a>
+
+              <a
+                href={`tel:${portfolioData.social.phone}`}
+                className="flex items-center gap-4 p-4 border border-primary/20 bg-background/50 rounded-sm hover:border-primary/50 transition-colors group"
+                data-testid="link-phone"
+              >
+                <Phone className="w-5 h-5 text-primary group-hover:text-accent transition-colors" />
+                <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                  {portfolioData.social.phone}
+                </span>
+              </a>
+
+              <div className="flex items-center gap-4 p-4 border border-primary/20 bg-background/50 rounded-sm">
+                <MapPin className="w-5 h-5 text-primary" />
+                <span className="text-sm text-muted-foreground">
+                  Delhi, India
+                </span>
+              </div>
+            </div>
+          </Card>
+
+          <Card className="border border-primary/30 bg-card/50 backdrop-blur-sm p-6 sm:p-8 rounded-sm">
+            <div className="mb-6">
+              <span className="text-xs font-mono text-primary/60 uppercase tracking-wider">
+                CONTACT FORM
+              </span>
+            </div>
+
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                 <FormField
                   control={form.control}
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-bold tracking-wider uppercase text-primary">
-                        Name
-                      </FormLabel>
                       <FormControl>
-                        <Input
-                          {...field}
-                          className="border-4 border-primary bg-background text-foreground h-12 text-base focus-visible:ring-primary"
-                          placeholder="YOUR NAME"
-                          data-testid="input-name"
-                        />
+                        <div className="relative">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-primary font-mono text-sm">
+                            {">"}
+                          </span>
+                          <Input
+                            {...field}
+                            className="pl-8 border-primary/30 bg-background/50 text-foreground h-12 font-mono text-sm focus-visible:ring-primary focus-visible:border-primary rounded-sm"
+                            placeholder="name"
+                            data-testid="input-name"
+                          />
+                        </div>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -105,17 +172,19 @@ export function ContactSection() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-bold tracking-wider uppercase text-primary">
-                        Email
-                      </FormLabel>
                       <FormControl>
-                        <Input
-                          {...field}
-                          type="email"
-                          className="border-4 border-primary bg-background text-foreground h-12 text-base focus-visible:ring-primary"
-                          placeholder="YOUR@EMAIL.COM"
-                          data-testid="input-email"
-                        />
+                        <div className="relative">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-primary font-mono text-sm">
+                            {">"}
+                          </span>
+                          <Input
+                            {...field}
+                            type="email"
+                            className="pl-8 border-primary/30 bg-background/50 text-foreground h-12 font-mono text-sm focus-visible:ring-primary focus-visible:border-primary rounded-sm"
+                            placeholder="email"
+                            data-testid="input-email"
+                          />
+                        </div>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -127,16 +196,18 @@ export function ContactSection() {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-bold tracking-wider uppercase text-primary">
-                        Message
-                      </FormLabel>
                       <FormControl>
-                        <Textarea
-                          {...field}
-                          className="border-4 border-primary bg-background text-foreground min-h-32 text-base focus-visible:ring-primary resize-none"
-                          placeholder="YOUR MESSAGE HERE..."
-                          data-testid="input-message"
-                        />
+                        <div className="relative">
+                          <span className="absolute left-3 top-4 text-primary font-mono text-sm">
+                            {">"}
+                          </span>
+                          <Textarea
+                            {...field}
+                            className="pl-8 border-primary/30 bg-background/50 text-foreground min-h-28 font-mono text-sm focus-visible:ring-primary focus-visible:border-primary resize-none rounded-sm"
+                            placeholder="message"
+                            data-testid="input-message"
+                          />
+                        </div>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -145,104 +216,29 @@ export function ContactSection() {
 
                 <Button
                   type="submit"
-                  className="w-full border-4 border-primary bg-primary text-primary-foreground h-14 text-lg font-bold tracking-wider uppercase"
+                  className="w-full border border-primary bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground h-12 font-mono text-sm tracking-wider transition-all duration-300 rounded-sm"
                   disabled={form.formState.isSubmitting}
                   data-testid="button-submit"
                 >
-                  {form.formState.isSubmitting ? "SENDING..." : "SEND MESSAGE"}
+                  {form.formState.isSubmitting ? (
+                    "TRANSMITTING..."
+                  ) : (
+                    <>
+                      EXECUTE {">"}{">"}  SEND
+                      <Send className="ml-2 w-4 h-4" />
+                    </>
+                  )}
                 </Button>
               </form>
             </Form>
-          </div>
-
-          <div className="space-y-8">
-            <div>
-              <h3
-                className="text-3xl sm:text-4xl font-bold tracking-wider uppercase text-primary mb-6"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-              >
-                Connect With Me
-              </h3>
-              <div className="space-y-4">
-                <a
-                  href={`mailto:${portfolioData.social.email}`}
-                  className="flex items-center gap-4 p-4 border-4 border-primary bg-background hover-elevate active-elevate-2 group"
-                  data-testid="link-email"
-                >
-                  <div className="w-12 h-12 bg-primary flex items-center justify-center group-hover:bg-accent transition-colors">
-                    <Mail className="w-6 h-6 text-primary-foreground" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-mono text-muted-foreground">EMAIL</p>
-                    <p className="text-base sm:text-lg font-bold text-foreground">
-                      {portfolioData.social.email}
-                    </p>
-                  </div>
-                </a>
-
-                <a
-                  href={portfolioData.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 border-4 border-primary bg-background hover-elevate active-elevate-2 group"
-                  data-testid="link-linkedin"
-                >
-                  <div className="w-12 h-12 bg-primary flex items-center justify-center group-hover:bg-accent transition-colors">
-                    <Linkedin className="w-6 h-6 text-primary-foreground" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-mono text-muted-foreground">LINKEDIN</p>
-                    <p className="text-base sm:text-lg font-bold text-foreground">
-                      Connect on LinkedIn
-                    </p>
-                  </div>
-                </a>
-
-                <a
-                  href={`tel:${portfolioData.social.phone}`}
-                  className="flex items-center gap-4 p-4 border-4 border-primary bg-background hover-elevate active-elevate-2 group"
-                  data-testid="link-phone"
-                >
-                  <div className="w-12 h-12 bg-primary flex items-center justify-center group-hover:bg-accent transition-colors">
-                    <Phone className="w-6 h-6 text-primary-foreground" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-mono text-muted-foreground">PHONE</p>
-                    <p className="text-base sm:text-lg font-bold text-foreground">
-                      {portfolioData.social.phone}
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <div className="border-4 border-accent bg-accent/10 p-6 sm:p-8">
-              <p className="text-lg sm:text-xl font-bold text-accent mb-4 tracking-wider">
-                CURRENTLY AVAILABLE FOR:
-              </p>
-              <ul className="space-y-2 text-foreground/90">
-                <li className="flex items-start gap-2">
-                  <div className="w-2 h-2 bg-accent mt-2" />
-                  <span>Full-time Software Engineering Roles</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <div className="w-2 h-2 bg-accent mt-2" />
-                  <span>Freelance Projects & Consulting</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <div className="w-2 h-2 bg-accent mt-2" />
-                  <span>Collaboration on Open Source</span>
-                </li>
-              </ul>
-            </div>
-          </div>
+          </Card>
         </div>
-      </div>
 
-      <div className="mt-16 sm:mt-24 text-center">
-        <p className="text-sm font-mono text-muted-foreground">
-          © {new Date().getFullYear()} Aayush Dhama. Built with rebellion & code.
-        </p>
+        <div className="mt-16 sm:mt-24 text-center border-t border-primary/20 pt-8">
+          <p className="text-xs font-mono text-muted-foreground">
+            © {new Date().getFullYear()} AAYUSH DHAMA // BUILT WITH CODE & CAFFEINE
+          </p>
+        </div>
       </div>
     </section>
   );

@@ -2,10 +2,20 @@ import { useState } from "react";
 import { portfolioData } from "@shared/schema";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+type Category = "all" | "Languages" | "Frameworks" | "AI/ML" | "Cloud" | "Backend" | "Frontend" | "Database";
+
+const categories: Category[] = ["all", "Languages", "Frameworks", "AI/ML", "Cloud", "Backend", "Frontend", "Database"];
+
+const additionalTools = [
+  "Git", "REST APIs", "Bash Scripting", "Linux", "WebSockets", "NumPy", "Pandas", "Streamlit"
+];
 
 export function TechPlayground() {
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [activeCategory, setActiveCategory] = useState<Category>("all");
 
   const handleMouseMove = (e: React.MouseEvent, skillId: string) => {
     if (hoveredSkill === skillId) {
@@ -17,12 +27,16 @@ export function TechPlayground() {
     }
   };
 
+  const filteredSkills = activeCategory === "all" 
+    ? portfolioData.skills 
+    : portfolioData.skills.filter(skill => skill.category === activeCategory);
+
   const getSkillInteractionClass = (interactionType: string, isHovered: boolean) => {
     if (!isHovered) return "";
     
     switch (interactionType) {
       case "glitch":
-        return "animate-glitch";
+        return "animate-pulse";
       case "particles":
         return "animate-pulse";
       default:
@@ -33,68 +47,83 @@ export function TechPlayground() {
   return (
     <section
       id="playground"
-      className="relative py-24 sm:py-32 bg-card"
+      className="relative py-24 sm:py-32 bg-card/50"
       data-testid="section-playground"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="absolute inset-0 cyber-grid opacity-20" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12 sm:mb-16">
-          <h2
-            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-wider uppercase text-primary mb-4"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-          >
-            TECH PLAYGROUND
+          <h2 className="text-lg sm:text-xl font-mono text-primary tracking-wider mb-4">
+            // TECH PLAYGROUND
           </h2>
-          <div className="w-32 h-2 bg-primary" />
-          <p className="mt-6 text-lg sm:text-xl text-muted-foreground">
-            Hover over skills to trigger unique interactions
+          <p className="text-muted-foreground text-sm sm:text-base max-w-xl">
+            Interactive arsenal of technologies — hover & click to engage
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {portfolioData.skills.map((skill, index) => (
+        <div className="flex flex-wrap gap-2 mb-8">
+          {categories.map((category) => (
+            <Button
+              key={category}
+              variant={activeCategory === category ? "default" : "outline"}
+              size="sm"
+              onClick={() => setActiveCategory(category)}
+              className={`text-xs font-mono transition-all duration-300 ${
+                activeCategory === category 
+                  ? "bg-primary text-primary-foreground border-primary" 
+                  : "border-primary/30 text-muted-foreground hover:border-primary hover:text-primary"
+              }`}
+              data-testid={`button-category-${category}`}
+            >
+              {category === "all" ? "All" : category}
+            </Button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          {filteredSkills.map((skill, index) => (
             <Card
               key={skill.id}
-              className={`relative border-4 border-primary bg-background p-6 cursor-pointer overflow-hidden group ${getSkillInteractionClass(
+              className={`relative border border-primary/30 bg-card/80 backdrop-blur-sm p-4 sm:p-5 cursor-pointer overflow-hidden group hover:border-primary transition-all duration-300 rounded-sm ${getSkillInteractionClass(
                 skill.interactionType,
                 hoveredSkill === skill.id
               )}`}
               onMouseEnter={() => setHoveredSkill(skill.id)}
               onMouseLeave={() => setHoveredSkill(null)}
               onMouseMove={(e) => handleMouseMove(e, skill.id)}
-              style={{ animationDelay: `${index * 50}ms` }}
+              style={{ animationDelay: `${index * 30}ms` }}
               data-testid={`card-skill-${skill.id}`}
             >
               {skill.interactionType === "circles" && hoveredSkill === skill.id && (
-                <>
-                  <div className="absolute inset-0 animate-pulse-ring border-4 border-primary rounded-full" />
-                  <div
-                    className="absolute inset-0 animate-pulse-ring border-4 border-accent rounded-full"
-                    style={{ animationDelay: "0.3s" }}
-                  />
-                </>
+                <div className="absolute inset-0 pointer-events-none">
+                  <div className="absolute inset-2 border border-primary/50 rounded-full animate-ping" />
+                </div>
               )}
 
               {skill.interactionType === "magnetic" && hoveredSkill === skill.id && (
                 <div
-                  className="absolute w-4 h-4 bg-primary rounded-full transition-all duration-100 pointer-events-none"
+                  className="absolute w-3 h-3 bg-accent rounded-full transition-all duration-75 pointer-events-none opacity-60"
                   style={{
                     left: `${mousePos.x}px`,
                     top: `${mousePos.y}px`,
                     transform: "translate(-50%, -50%)",
+                    boxShadow: "0 0 10px hsl(var(--accent)), 0 0 20px hsl(var(--accent))",
                   }}
                 />
               )}
 
               {skill.interactionType === "particles" && hoveredSkill === skill.id && (
-                <div className="absolute inset-0">
-                  {[...Array(8)].map((_, i) => (
+                <div className="absolute inset-0 pointer-events-none">
+                  {[...Array(5)].map((_, i) => (
                     <div
                       key={i}
-                      className="absolute w-2 h-2 bg-accent rounded-full animate-float"
+                      className="absolute w-1 h-1 bg-accent rounded-full animate-float"
                       style={{
-                        left: `${20 + i * 10}%`,
-                        top: `${20 + (i % 3) * 20}%`,
+                        left: `${15 + i * 18}%`,
+                        top: `${15 + (i % 3) * 25}%`,
                         animationDelay: `${i * 0.1}s`,
+                        opacity: 0.6,
                       }}
                     />
                   ))}
@@ -102,65 +131,39 @@ export function TechPlayground() {
               )}
 
               {skill.interactionType === "pulse" && hoveredSkill === skill.id && (
-                <>
-                  <div className="absolute inset-0 bg-primary/20 animate-pulse" />
-                  <div
-                    className="absolute inset-0 bg-accent/20 animate-pulse"
-                    style={{ animationDelay: "0.2s" }}
-                  />
-                </>
+                <div className="absolute inset-0 bg-primary/10 animate-pulse pointer-events-none" />
               )}
 
-              <div className="relative z-10">
-                <div className="mb-4">
-                  <Badge className="bg-primary/20 text-primary text-xs border-2 border-primary px-2 py-1">
-                    {skill.category}
-                  </Badge>
+              {skill.interactionType === "glitch" && hoveredSkill === skill.id && (
+                <div className="absolute inset-0 pointer-events-none">
+                  <div className="absolute inset-0 bg-accent/10" style={{ clipPath: 'inset(40% 0 50% 0)' }} />
+                  <div className="absolute inset-0 bg-destructive/10" style={{ clipPath: 'inset(60% 0 30% 0)', transform: 'translateX(2px)' }} />
                 </div>
+              )}
 
-                <h3 className="text-lg sm:text-xl font-bold text-foreground mb-4 tracking-wider">
+              <div className="relative z-10 text-center">
+                <h3 className="text-sm sm:text-base font-medium text-foreground group-hover:text-primary transition-colors">
                   {skill.name}
                 </h3>
-
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center text-xs sm:text-sm text-muted-foreground font-mono">
-                    <span>PROFICIENCY</span>
-                    <span className="text-primary font-bold">{skill.proficiency}%</span>
-                  </div>
-                  <div className="w-full h-2 bg-muted border-2 border-primary/30">
-                    <div
-                      className="h-full bg-primary transition-all duration-1000 group-hover:bg-accent"
-                      style={{ width: `${skill.proficiency}%` }}
-                    />
-                  </div>
-                </div>
               </div>
-
-              <div className="absolute -bottom-1 -right-1 w-8 h-8 border-t-4 border-l-4 border-accent" />
             </Card>
           ))}
         </div>
 
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 text-center text-sm font-mono">
-          <div className="p-4 border-2 border-primary/30 bg-background">
-            <div className="w-8 h-8 mx-auto mb-2 border-4 border-primary animate-pulse-ring" />
-            <p className="text-xs text-muted-foreground">Circles</p>
-          </div>
-          <div className="p-4 border-2 border-primary/30 bg-background">
-            <div className="w-8 h-8 mx-auto mb-2 bg-primary animate-glitch" />
-            <p className="text-xs text-muted-foreground">Glitch</p>
-          </div>
-          <div className="p-4 border-2 border-primary/30 bg-background">
-            <div className="w-8 h-8 mx-auto mb-2 bg-accent animate-float" />
-            <p className="text-xs text-muted-foreground">Particles</p>
-          </div>
-          <div className="p-4 border-2 border-primary/30 bg-background">
-            <div className="w-8 h-8 mx-auto mb-2 bg-primary rounded-full" />
-            <p className="text-xs text-muted-foreground">Magnetic</p>
-          </div>
-          <div className="p-4 border-2 border-primary/30 bg-background col-span-2 sm:col-span-1">
-            <div className="w-8 h-8 mx-auto mb-2 bg-primary animate-pulse" />
-            <p className="text-xs text-muted-foreground">Pulse</p>
+        <div className="mt-12">
+          <h3 className="text-sm font-mono text-primary/60 uppercase tracking-wider mb-4">
+            ### Additional Arsenal
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {additionalTools.map((tool) => (
+              <Badge
+                key={tool}
+                variant="outline"
+                className="border-primary/20 text-muted-foreground text-xs hover:border-primary/50 hover:text-primary transition-colors"
+              >
+                {tool}
+              </Badge>
+            ))}
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { InternshipsSection } from "@/components/InternshipsSection";
 import { AchievementsSection } from "@/components/AchievementsSection";
 import { TechPlayground } from "@/components/TechPlayground";
+import { ThoughtsSection } from "@/components/ThoughtsSection";
 import { ContactSection } from "@/components/ContactSection";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <InternshipsSection />
       <AchievementsSection />
       <TechPlayground />
+      <ThoughtsSection />
       <ContactSection />
     </div>
   );

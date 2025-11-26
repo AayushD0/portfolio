@@ -2,7 +2,7 @@ import { useState } from "react";
 import { portfolioData } from "@shared/schema";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { X, ExternalLink } from "lucide-react";
+import { X, ExternalLink, ArrowRight } from "lucide-react";
 import powerMateImg from "@assets/generated_images/power_mate_ml_dashboard.png";
 import insurezyImg from "@assets/generated_images/insurezy_healthcare_dashboard.png";
 
@@ -20,74 +20,83 @@ export function ProjectsSection() {
 
   return (
     <section
-      id="work"
+      id="projects"
       className="relative py-24 sm:py-32 bg-background"
       data-testid="section-projects"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="absolute inset-0 cyber-grid opacity-20" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12 sm:mb-16">
-          <h2
-            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-wider uppercase text-primary mb-4"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-          >
-            FEATURED WORK
+          <h2 className="text-lg sm:text-xl font-mono text-primary tracking-wider mb-4">
+            // PROJECTS
           </h2>
-          <div className="w-32 h-2 bg-primary" />
+          <p className="text-muted-foreground text-sm sm:text-base max-w-xl">
+            Production-ready systems that solve real problems
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {portfolioData.projects.map((project, index) => (
             <Card
               key={project.id}
-              className={`group relative overflow-hidden border-4 border-primary cursor-pointer transition-all duration-500 hover:scale-[1.02] hover-elevate ${
+              className={`group relative overflow-hidden border border-primary/30 bg-card/50 backdrop-blur-sm cursor-pointer transition-all duration-500 hover:border-primary/80 hover:shadow-lg hover:shadow-primary/20 rounded-sm ${
                 project.isLarge ? "lg:col-span-2" : ""
               }`}
               onClick={() => setSelectedProject(project.id)}
               style={{ animationDelay: `${index * 200}ms` }}
               data-testid={`card-project-${project.id}`}
             >
-              <div className="relative aspect-video overflow-hidden bg-card">
+              <div className="absolute top-4 left-4 z-10">
+                <Badge className="bg-primary/90 text-primary-foreground text-xs font-mono">
+                  AI/ML
+                </Badge>
+              </div>
+
+              <div className="relative aspect-video overflow-hidden">
                 <img
                   src={projectImages[project.image]}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent opacity-90 group-hover:opacity-70 transition-opacity" />
-                
-                <div className="absolute top-0 left-0 w-full h-2 bg-primary" />
-                <div className="absolute bottom-0 right-0 w-2 h-full bg-accent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
               </div>
 
-              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+              <div className="p-6 sm:p-8">
                 <h3
-                  className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 text-primary tracking-wider"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  className="text-2xl sm:text-3xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   {project.title}
                 </h3>
-                <p className="text-sm sm:text-base text-foreground/90 mb-4 line-clamp-2">
+                <p className="text-xs sm:text-sm text-primary font-mono uppercase tracking-wider mb-4">
+                  {project.id === "power-mate" 
+                    ? "ML-POWERED ENERGY FORECASTING SYSTEM" 
+                    : "AI-ENHANCED HEALTHCARE PLATFORM"}
+                </p>
+                <p className="text-sm text-muted-foreground mb-6 line-clamp-3 leading-relaxed">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.techStack.slice(0, 4).map((tech) => (
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.techStack.slice(0, 5).map((tech) => (
                     <Badge
                       key={tech}
                       variant="outline"
-                      className="border-2 border-primary bg-primary/20 text-primary text-xs"
+                      className="border-primary/30 text-primary/80 text-xs hover:border-primary hover:text-primary transition-colors"
                     >
                       {tech}
                     </Badge>
                   ))}
-                  {project.techStack.length > 4 && (
-                    <Badge variant="outline" className="border-2 border-accent text-xs">
-                      +{project.techStack.length - 4}
+                  {project.techStack.length > 5 && (
+                    <Badge variant="outline" className="border-accent/30 text-accent text-xs">
+                      +{project.techStack.length - 5} more
                     </Badge>
                   )}
                 </div>
-              </div>
-
-              <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                <ExternalLink className="w-8 h-8 text-primary" />
+                <div className="flex items-center text-primary group-hover:text-accent transition-colors">
+                  <span className="text-sm font-mono">View Details</span>
+                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
               </div>
             </Card>
           ))}
@@ -96,20 +105,20 @@ export function ProjectsSection() {
 
       {project && (
         <div
-          className="fixed inset-0 z-50 bg-background/98 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-fade-in"
+          className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           onClick={() => setSelectedProject(null)}
           data-testid="modal-project"
         >
           <Card
-            className="relative max-w-5xl w-full max-h-[90vh] overflow-y-auto border-4 border-primary"
+            className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-primary/50 bg-card rounded-sm"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedProject(null)}
-              className="absolute top-4 right-4 z-10 p-2 bg-primary text-primary-foreground hover-elevate active-elevate-2 border-2 border-primary-foreground"
+              className="absolute top-4 right-4 z-10 p-2 bg-card border border-primary/30 text-foreground hover:text-primary hover:border-primary transition-colors rounded-sm"
               data-testid="button-close-modal"
             >
-              <X className="w-6 h-6" />
+              <X className="w-5 h-5" />
             </button>
 
             <div className="aspect-video relative overflow-hidden">
@@ -118,30 +127,39 @@ export function ProjectsSection() {
                 alt={project.title}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60" />
+              <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
             </div>
 
-            <div className="p-6 sm:p-8 lg:p-12">
+            <div className="p-6 sm:p-8">
+              <Badge className="bg-primary/90 text-primary-foreground text-xs font-mono mb-4">
+                AI/ML
+              </Badge>
               <h3
-                className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 text-primary tracking-wider"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                className="text-3xl sm:text-4xl font-bold mb-2 text-foreground"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 {project.title}
               </h3>
+              <p className="text-sm text-primary font-mono uppercase tracking-wider mb-6">
+                {project.id === "power-mate" 
+                  ? "ML-POWERED ENERGY FORECASTING SYSTEM" 
+                  : "AI-ENHANCED HEALTHCARE PLATFORM"}
+              </p>
 
-              <p className="text-lg sm:text-xl text-foreground/90 mb-8 leading-relaxed">
+              <p className="text-base text-muted-foreground mb-8 leading-relaxed">
                 {project.description}
               </p>
 
               <div className="mb-8">
-                <h4 className="text-xl sm:text-2xl font-bold mb-4 text-primary uppercase tracking-wider">
-                  Tech Stack
+                <h4 className="text-sm font-mono text-primary uppercase tracking-wider mb-4">
+                  // TECH STACK
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.map((tech) => (
                     <Badge
                       key={tech}
-                      className="border-2 border-primary bg-primary/20 text-primary px-4 py-2 text-sm"
+                      variant="outline"
+                      className="border-primary/30 text-primary text-sm"
                     >
                       {tech}
                     </Badge>
@@ -150,17 +168,17 @@ export function ProjectsSection() {
               </div>
 
               <div>
-                <h4 className="text-xl sm:text-2xl font-bold mb-4 text-primary uppercase tracking-wider">
-                  Key Features
+                <h4 className="text-sm font-mono text-primary uppercase tracking-wider mb-4">
+                  // KEY FEATURES
                 </h4>
                 <ul className="space-y-3">
                   {project.features.map((feature, index) => (
                     <li
                       key={index}
-                      className="flex items-start gap-3 text-foreground/90"
+                      className="flex items-start gap-3 text-muted-foreground"
                     >
-                      <div className="w-2 h-2 bg-primary mt-2 flex-shrink-0" />
-                      <span className="text-sm sm:text-base">{feature}</span>
+                      <span className="text-accent font-mono text-sm">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="text-sm">{feature}</span>
                     </li>
                   ))}
                 </ul>
